@@ -66,8 +66,8 @@ def main():
         "whitebox",               # Test methodology
         "2023-06-25",            # Test completion date
         "1.2",                   # Report version
-        1,                       # The OCP SAFE scope level
-        "1.0",                   # The OCP SOLID version
+        1,                       # The OCP S.A.F.E. scope level
+        "1.0",                   # The OCP S.A.F.E. Product Requirements version
     )
 
     # Add security issues

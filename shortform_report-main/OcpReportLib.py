@@ -212,7 +212,7 @@ class ShortFormReport(object):
                        YYYY-MM-DD format.
         report_ver:  Version of the report created by the SRP.
         scope:       The OCP scope number of the audit, 1, 2, or 3.
-        solid_ver:   OCP SOLID version the audit checks against.
+        solid_ver:   The OCP S.A.F.E. Product Requirements version the audit checks against.
         cvss_ver:    Version of CVSS used to calculate scores for each issue.
                        Defaults to "3.1".
         """

@@ -5,7 +5,7 @@ The review scope is guided by to important aspects:
 1.   What security characteristics should the product fulfill?
 2.   What are important areas to look at as part of a review?
 
-The first point is provided by [OCP S.O.L.I.D.](https://github.com/opencomputeproject/OCP-Security-SOLID), which defines requirements per product type. S.A.F.E. reviews must check if S.O.L.I.D. requirements are met. It is mandatory for these gaps to be listed in long-form reports starting from 2026-10-01. At some point in the future it will also become mandatory to list them in short-form reports as issues.
+The first point is provided by the [OCP S.A.F.E. Product Requirements](https://github.com/opencomputeproject/OCP-Security-SOLID), which define requirements per product type. S.A.F.E. reviews must check if these requirements are met. It is mandatory for gaps to be listed in long-form reports starting from 2026-10-01. At some point in the future it will also become mandatory to list them in short-form reports as issues.
 
 The second point is the definition of review areas below. Note that the review areas are purposefully vague because the OCP believes that high quality, timely assessments are best achieved by letting the review providers focus on the architectural and implementation areas that are commonly known to have gaps or deficiencies in the scenario under review.
 

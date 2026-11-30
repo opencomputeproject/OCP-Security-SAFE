@@ -164,7 +164,7 @@ ocp-safe-sfr-map = {
 |-------|-----|------|-------------|
 | fw-identifiers | 4 | array | Array of firmware identifier objects |
 | issues | 5 | array | Array of security issues identified during review |
-| solid-version | 6 | tstr | Version of the SOLID requirements checked against |
+| solid-version | 6 | tstr | Version of the OCP S.A.F.E. Product Requirements checked against |
 
 ### Firmware Identifiers
 
