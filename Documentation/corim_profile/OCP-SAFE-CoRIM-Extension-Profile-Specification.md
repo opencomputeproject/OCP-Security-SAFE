@@ -336,9 +336,8 @@ assessment-type = &(
 
 The specification supports three assessments for vulnerability scoring: `cvss`, `jil`, and `qualitative-rating`. CVSS
 is the primary assessment and should be used wherever a score can be meaningfully assigned. For Scope 3
-physical-attack findings where CVSS does not apply, `jil` is used for findings confirmed via physical testing on
-silicon, and `qualitative-rating` is used for findings established only through simulation, not yet confirmed on
-silicon (see [Review Scope](../review_scope.md) for when each applies).
+physical-attack findings, the SRP chooses between `cvss`, `jil`, and `qualitative-rating` (see
+[Review Scope](../review_scope.md) for guidance on when each applies).
 
 **Table 4: CVSS Structure**
 

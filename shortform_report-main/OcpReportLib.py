@@ -350,9 +350,9 @@ class ShortFormReport(object):
                        sensitive information should be redacted.
         cve:         This field is optional, as not all reported issues will be
                        assigned a CVE number.
-        classification: Overall rating for Scope 3 physical-attack findings
-                       established only through simulation, not yet confirmed via
-                       physical testing on silicon, where CVSS and JIL do not fit.
+        classification: Overall qualitative rating for Scope 3 physical-attack
+                       findings, where more detailed CVSS or JIL scoring would
+                       introduce unjustified precision.
                        One of "None", "Low", "Medium", "High", "Critical".
         likelihood:  Optional supporting rationale for 'classification': how
                        likely the attack is to be mounted and succeed. One of
@@ -363,8 +363,8 @@ class ShortFormReport(object):
         jil_rating:  The resulting JIL attack potential rating (Table 14): one of
                        "No rating", "Basic", "Enhanced-Basic", "Moderate", "High".
                        Used instead of cvss_score/cvss_vec/classification for
-                       Scope 3 physical-attack findings confirmed via physical
-                       testing on silicon, assessed under the Joint
+                       Scope 3 physical-attack findings where attack feasibility
+                       can be meaningfully assessed under the Joint
                        Interpretation Library methodology. If both
                        jil_identification and jil_exploitation are given it must
                        match the rating derived from them.

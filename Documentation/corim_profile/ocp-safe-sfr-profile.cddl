@@ -54,9 +54,8 @@ cvss = {
 ; JIL attack potential scoring (per the Joint Interpretation Library "Application
 ; of Attack Potential to Smartcards and Similar Devices" methodology, version
 ; 3.2.1, used in Common Criteria hardware evaluations). Used for Scope 3
-; physical-attack findings confirmed via physical testing on silicon; see
-; review_scope.md's Finding rating guidance for when JIL applies versus
-; qualitative-rating.
+; physical-attack findings where attack feasibility can be meaningfully
+; assessed; see review_scope.md's Finding rating guidance.
 ;
 ; Each factor is recorded as the category chosen from JIL Table 13 (an enum
 ; value, not a points value); the points follow from the category and the
@@ -170,9 +169,9 @@ jil-package-removal = &(
   high: 2
 )
 
-; Used for Scope 3 physical-attack findings established only through
-; simulation (pre-silicon evidence), where JIL's attack-potential factors
-; cannot be meaningfully measured. classification and assessment-type are the
+; Used for Scope 3 physical-attack findings where more detailed scoring would
+; introduce unjustified precision; see review_scope.md's Finding rating
+; guidance. classification and assessment-type are the
 ; only required fields.
 qualitative-rating = {
   &(classification: 0) => classification-level

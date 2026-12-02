@@ -119,8 +119,8 @@
                                 / 0: title /              0: "Voltage glitch may bypass secure boot signature check",
                                 / 1: description /        1: "Simulation indicates a fault injected during signature verification may skip the check; not yet confirmed on silicon.",
                                 / 2: assessment /  2: {
-                                  / 0: classification /   0: 3, / high /
-                                  / 1: likelihood /       1: 1, / medium /
+                                  / 0: classification /   0: 2, / medium /
+                                  / 1: likelihood /       1: 0, / low /
                                   / 2: impact /           2: 2, / high /
                                   / 4: assessment-type /  4: 2 / qualitative-rating /
                                 },
