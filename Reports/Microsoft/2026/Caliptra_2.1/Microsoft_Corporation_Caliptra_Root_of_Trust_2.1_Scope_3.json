@@ -15,7 +15,7 @@
         "completion_date": "2026-10-27",
         "report_version": "1.0",
         "scope_number": 3,
-        "solid_ver": "3.1",
+        "solid_ver": "1.0",
         "cvss_version": "3.1",
         "issues": [
             {
