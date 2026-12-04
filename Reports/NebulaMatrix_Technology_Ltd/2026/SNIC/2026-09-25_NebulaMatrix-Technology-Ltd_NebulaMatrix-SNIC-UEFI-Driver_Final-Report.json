@@ -1,0 +1,35 @@
+{
+    "review_framework_version": "1.1",
+    "device": {
+        "vendor": "NebulaMatrix Technology Ltd. (Zhuhai)",
+        "product": "NebulaMatrix SNIC UEFI Driver",
+        "repo_tag": "v1.11.0",
+        "fw_version": "1.11.0",
+        "fw_hash_sha2_384": "4a72c5bc61d1ad19f3cdacb658d991880db88a0886862f0497111a44a6e3b6cbb81bff520c4560e56ce6f0cb6684d2e8",
+        "fw_hash_sha2_512": "c8ac34bb0871da1b7f88c014c14c5fea2b76188b93d68e3be17a12be1477f3cf57fe0aa7c06dff25e715ffb631b6affbd99112528e0bfa5a35655d49568b9afc",
+        "manifest": [
+            {
+                "file_name": "./LOONGARCH64/UndiNblNet.efi",
+                "file_hash": "a5b4471003d03ce13a39b4ee132a0c79fe3e39eff8fa2d1603373261b3e39054d46646015c50be4c1a9b86d031750fe38e26d2bec02e7837d00f900cce9c8093"
+            },
+            {
+                "file_name": "./X64/UndiNblNet.efi",
+                "file_hash": "3b3352514133bd8959aba9f72aef93de7e28cd5278a6ab8383b3991ded7a97e91515d2def223e5ba1aaacf6cbb8a166abb7a4ef565811882ab6fa640702ec278"
+            },
+            {
+                "file_name": "./AARCH64/UndiNblNet.efi",
+                "file_hash": "612fc25a987e33645e96a994c917abeb727f3493e609952ec8eb28dab74ad911adb69dc923b3d40f0d2acb37c163c6e42945b5d889cf4c83d8edd675031b4b26"
+            }
+        ]
+    },
+    "audit": {
+        "srp": "IOActive, Incorporated",
+        "methodology": "whitebox",
+        "completion_date": "2026-09-25",
+        "report_version": "1.0",
+        "scope_number": 1,
+        "solid_ver": "1.0",
+        "cvss_version": "3.1",
+        "issues": []
+    }
+}
