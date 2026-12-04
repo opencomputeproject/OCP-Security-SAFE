@@ -1,0 +1,77 @@
+{
+    "review_framework_version": "2.0",
+    "device": {
+        "vendor": "Chips Alliance",
+        "product": "Caliptra Root of Trust",
+        "category": "Root of Trust",
+        "repo_tag": "chipsalliance/caliptra-ss css-v2.1.1 (pins caliptra-rtl v2.1.1 and i3c-core v1p4-patch as submodules)",
+        "fw_version": "2.1 (css-v2.1.1, git bcbd4343caae51f4c92cbc2757812218af40baab)",
+        "fw_hash_sha2_384": "n/a",
+        "fw_hash_sha2_512": "n/a"
+    },
+    "audit": {
+        "srp": "Keysight Riscure",
+        "methodology": "whitebox",
+        "completion_date": "2026-10-27",
+        "report_version": "1.0",
+        "scope_number": 3,
+        "solid_ver": "1.0",
+        "cvss_version": "3.1",
+        "issues": [
+            {
+                "title": "Caliptra documentation assumes SoC-level FI countermeasures are sufficient [LOW]",
+                "cwe": "CWE-1247",
+                "description": "Observation: Caliptra's documentation places all fault-injection detection at the SoC integration boundary and provides no in-boundary glitch detection of its own. Impact: creates an unacknowledged reliance on integrator-provided hardening that localized techniques such as EMFI can bypass, for any in-scope asset; the ML-KEM decapsulation fault-injection weakness reported separately is the concrete instance of this gap. Rating: Low. Rationale: Probability Medium and Impact Low for that ML-KEM instance; Medium probability at Low impact classifies as Low.",
+                "classification": "Low",
+                "likelihood": "Medium",
+                "impact": "Low",
+                "cve": null
+            },
+            {
+                "title": "AES KV Sideload Transfers Key Without Masking [LOW]",
+                "cwe": "CWE-1300",
+                "description": "Observation: the AES engine's key-vault sideload path transfers keys into the AES core without applying the required DOM masking, exposing the full key as an unmasked power-analysis event. Impact: affects the Device Ownership Transfer identity root keys and, under OCP LOCK, the MDK; recovery is a permanent, unrotatable compromise. Rating: Low. Rationale: Probability Low (profiling requires a development or debug-unlocked part, or a firmware compromise) and Impact High; Low probability classifies as Low regardless of impact.",
+                "classification": "Low",
+                "likelihood": "Low",
+                "impact": "High",
+                "cve": null
+            },
+            {
+                "title": "OCP LOCK key-vault write rule bypassed via single-register fault [LOW]",
+                "cwe": "CWE-1319",
+                "description": "Observation: a single fault on the OCP LOCK write-rule-check register allows a post-lock HMAC derivation to overwrite a locked key-vault slot. Impact: lets an attacker substitute the MEK or another protected key with an attacker-chosen value, though without learning the original key's value. Rating: Low. Rationale: Probability Low (specialized equipment and precise timing required, confirmed at only 1 success in 610 tested delays) and Impact Low (attacker does not gain knowledge of the original key); final risk is Low.",
+                "classification": "Low",
+                "likelihood": "Low",
+                "impact": "Low",
+                "cve": null
+            },
+            {
+                "title": "AXI DMA destination-address comparison has no FI hardening [LOW]",
+                "cwe": "CWE-1319",
+                "description": "Observation: the AXI DMA controller's comparison against the strap-bound MEK release address is a single unprotected combinational check, but Caliptra firmware always programs the destination address by reading it back from that same strap, so the two values are equal by construction in legitimate operation. Impact: exploiting this requires either two independent successful faults, or a Caliptra firmware compromise combined with a single fault; neither is a routine, no-precondition attack. Rating: Low. Rationale: Probability Low (no single-fault, no-compromise path exists).",
+                "classification": "Low",
+                "likelihood": "Low",
+                "impact": "High",
+                "cve": null
+            },
+            {
+                "title": "DOE decryption output has no FI hardening, enabling safe-error recovery of the UDS [LOW]",
+                "cwe": "CWE-1319",
+                "description": "Observation: the DOE decryption core has no fault-injection hardening on its output path, enabling a safe-error technique that recovers the plaintext UDS one bit at a time across 256 rounds. Assumptions: a laser that changes bits in one direction only (set or clear) with high probability; it can be tuned to hit the targeted bit more often than any other bit, and the attacker can select that bit across a significant majority of the 256 positions; the number of missed bits stays below a brute-forceable margin (e.g. 64 bits); and none of the faults trips the platform VCC or clock FI detection. The attacker observes only the corrupted attestation, not the UDS itself (it passes through HKDF and DSA key generation), so the bit-targeting precision is what localizes each recovered bit. Impact: recovers the UDS, an irrevocable compromise of the device's root persistent secret. Rating: Low. Rationale: Probability Low (256 successful single-bit faults with repeatable spatial and timing precision required) and Impact High; Low probability classifies as Low regardless of impact.",
+                "classification": "Low",
+                "likelihood": "Low",
+                "impact": "High",
+                "cve": null
+            },
+            {
+                "title": "Adams Bridge ML-KEM decapsulation has no failure-rate limit, and its FO rejection check is unhardened against fault injection [LOW]",
+                "cwe": "CWE-1319",
+                "description": "Observation: Adams Bridge's ML-KEM decapsulation has no fault counter, failure rate limit, or lockout, so repeated faulted decapsulations against the same key are free, and the Fujisaki-Okamoto rejection check that gates the result carries no fault hardening of its own. Impact: a fault that forces the rejection check to report a match, repeated across hundreds to thousands of chosen ciphertexts, turns the key-transport path into a plaintext-checking oracle and recovers the ML-KEM decapsulation key behind the targeted OCP LOCK HPKE handle, a key Caliptra generates and holds itself rather than one the SoC supplies; that key unseals the Access Keys sealed to that handle, but not the MEK: the Access Key is only a KDF input, and MEK derivation also consumes the Key-Vault-resident HEK and further secrets this attack does not expose. Rating: Low. Rationale: Probability Medium (the fault targets one named signal, the chosen-ciphertext procedure is published, and the SoC clock/voltage route needs no specialised equipment) and Impact Low (no compromise of the MEK or any Key Vault secret); Medium probability at Low impact classifies as Low.",
+                "classification": "Low",
+                "likelihood": "Medium",
+                "impact": "Low",
+                "cve": null
+            }
+        ]
+    }
+}
